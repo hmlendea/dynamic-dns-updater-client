@@ -1,6 +1,7 @@
 [![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/funding)
 [![Latest Release](https://img.shields.io/github/v/release/hmlendea/dynamic-dns-updater-client)](https://github.com/hmlendea/dynamic-dns-updater-client/releases/latest)
 [![Build Status](https://github.com/hmlendea/dynamic-dns-updater-client/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/dynamic-dns-updater-client/actions/workflows/dotnet.yml)
+[![Security Scan](https://github.com/hmlendea/dynamic-dns-updater-client/actions/workflows/security.yml/badge.svg)](https://github.com/hmlendea/dynamic-dns-updater-client/actions/workflows/security.yml)
 [![License](https://img.shields.io/github/license/hmlendea/dynamic-dns-updater-client)](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/LICENSE)
 
 # Dynamic DNS Updater Client
@@ -146,6 +147,7 @@ Create and publish a GitHub release. The [GitHub Release workflow](https://githu
 |----------|---------|--------------|
 | [ dotnet.yml ](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores dependencies, builds the solution, and runs tests on every push and pull request to `master` |
 | [ github-release.yml ](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/github-release.yml) | Release publication | Builds self-contained runtime artefacts and attaches them to each published GitHub release |
+| [ security.yml ](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/security.yml) | Security scanning | Checks vulnerable NuGet packages and runs CodeQL analysis on pushes, pull requests, and a weekly schedule |
 
 ## 🗂️ Project Structure
 

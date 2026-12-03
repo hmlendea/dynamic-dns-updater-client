@@ -47,6 +47,10 @@ The subsequent categories are out of scope unless explicitly stated to the contr
 - Issues in the .NET runtime or SDK
 - Denial-of-service attacks requiring excessive resources beyond normal operation
 
+## Automated Scanning
+
+The [Security Scan workflow](./.github/workflows/security.yml) runs on pushes and pull requests targeting `master`, and weekly. It checks vulnerable NuGet packages and runs CodeQL analysis for C# with .NET `10.x`.
+
 ## 📢 Disclosure Policy
 
 This project follows coordinated disclosure:

@@ -16,6 +16,10 @@ This document explains implementation trust boundaries, not vulnerability disclo
 | API/network text to logs | Response and exception messages retained | Limit log access and retention; sanitize shared diagnostics |
 | Release workflow to shell | Mutable upstream script downloaded and executed | Inspect/pin helper independently before execution |
 
+## Automated Scanning
+
+The [Security Scan workflow](../.github/workflows/security.yml) checks vulnerable NuGet packages and runs CodeQL analysis for C# on pushes and pull requests targeting `master`, and weekly.
+
 ## Authentication And Authorization
 
 The service supplies `NuciAPI.Client.NuciApiRequestAuthorisationInfo.BearerToken`. The pinned client omits Authorization if token is empty. There is no local credential validation, refresh, role check, or permission model; the remote API must authorize updates. HMAC exists in dependency types but is not configured by this application. HTTPS is contingent on the operator's URL, not guaranteed by code.
