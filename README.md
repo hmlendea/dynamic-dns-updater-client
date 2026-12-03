@@ -154,6 +154,7 @@ Create and publish a GitHub release. The [GitHub Release workflow](https://githu
 | Project | Type | Purpose |
 |---------|------|---------|
 | `DynamicDnsUpdater.Client` | Console Application | Main CLI application |
+| `DynamicDnsUpdater.Client.IntegrationTests` | Integration Test Project | Loopback HTTP integration tests for request transport and response dispatch |
 | `DynamicDnsUpdater.Client.UnitTests` | Unit Test Project | Unit tests for the client |
 
 ## 🏗️ Architecture

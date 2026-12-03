@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="DynamicDnsUpdater.Client/DynamicDnsUpdater.Client.csproj" />
   <Project Path="DynamicDnsUpdater.Client.ArchitectureTests/DynamicDnsUpdater.Client.ArchitectureTests.csproj" />
+  <Project Path="DynamicDnsUpdater.Client.IntegrationTests/DynamicDnsUpdater.Client.IntegrationTests.csproj" />
   <Project Path="DynamicDnsUpdater.Client.UnitTests/DynamicDnsUpdater.Client.UnitTests.csproj" />
 </Solution>
