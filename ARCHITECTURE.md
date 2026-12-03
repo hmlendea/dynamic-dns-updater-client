@@ -238,8 +238,8 @@ The deployment unit is a .NET 10 console executable plus configuration/dependenc
 | State/recovery | No checkpoint or local DNS history | Restart submits again; remote state may be unknown after failure |
 | Scaling | Independent processes; no lock | No ordering or exact-once guarantee across concurrent invocations |
 | CI | [Build workflow](./.github/workflows/dotnet.yml) restores, builds, tests on master push/PR | Verifies local tests, not live DNS behavior |
-| Publication | [GitHub](./.github/workflows/github-release.yml) and [NuGet](./.github/workflows/nuget-release.yml) independently pack on release publication | Workflow presence does not prove successful distribution or installability |
-| Release wrapper | [Script](./release.sh) downloads mutable upstream shell code | Inspect remote helper before execution; no local digest verification |
+| Publication | [GitHub Release](./.github/workflows/github-release.yml) builds and attaches self-contained runtime artefacts on release publication | Workflow presence does not prove successful distribution or installability |
+| Release helper | The GitHub Release workflow downloads the shared .NET release helper | The helper is mutable and has no local digest verification |
 
 See [build and deployment](./docs/build-and-deployment.md) for permissions, package assumptions, and operational gaps.
 
@@ -307,7 +307,7 @@ See [design-decision analysis](./docs/design-decisions.md) for additional observ
 | Inputs and options | [Configuration](./DynamicDnsUpdater.Client/Configuration/), [JSON](./DynamicDnsUpdater.Client/appsettings.json) |
 | Wire and operation metadata | [Requests](./DynamicDnsUpdater.Client/Requests/), [logging](./DynamicDnsUpdater.Client/Logging/) |
 | Verification | [Unit tests](./DynamicDnsUpdater.Client.UnitTests/) |
-| Delivery | [Workflows](./.github/workflows/), [release wrapper](./release.sh) |
+| Delivery | [Workflows](./.github/workflows/) |
 
 ## 📚 Related Documentation
 

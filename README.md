@@ -138,21 +138,14 @@ dotnet test
 
 ### Release
 
-The repository includes `release.sh`, which delegates to the upstream deployment script used by the project maintainer.
-
-```bash
-bash ./release.sh 1.0.0
-```
-
-This script downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/master/release/dotnet/10.0.sh`.
-
-**Note:** Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
+Create and publish a GitHub release. The [GitHub Release workflow](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/github-release.yml) builds self-contained artefacts for the supported runtimes and attaches them to the published release.
 
 ## ⚙️ GitHub Actions
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
 | [ dotnet.yml ](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores dependencies, builds the solution, and runs tests on every push and pull request to `master` |
+| [ github-release.yml ](https://github.com/hmlendea/dynamic-dns-updater-client/blob/master/.github/workflows/github-release.yml) | Release publication | Builds self-contained runtime artefacts and attaches them to each published GitHub release |
 
 ## 🗂️ Project Structure
 

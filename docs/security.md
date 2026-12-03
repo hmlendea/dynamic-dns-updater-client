@@ -14,7 +14,7 @@ This document explains implementation trust boundaries, not vulnerability disclo
 | Machine to discovery services | Connectivity probes and public-IP lookup | Review pinned dependency egress before restrictive deployment |
 | Host identity to API | Machine name included in client ID | Assess host-identity disclosure |
 | API/network text to logs | Response and exception messages retained | Limit log access and retention; sanitize shared diagnostics |
-| Release wrapper to shell | Mutable upstream script downloaded and executed | Inspect/pin helper independently before execution |
+| Release workflow to shell | Mutable upstream script downloaded and executed | Inspect/pin helper independently before execution |
 
 ## Authentication And Authorization
 

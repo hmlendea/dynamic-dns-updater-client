@@ -78,6 +78,6 @@ The root roadmap document is absent. Root architecture is documented separately;
 
 - Last reviewed: 2026-10-24.
 - Owner: repository maintainers; no separate documentation owner is declared.
-- Coverage: all tracked application sources, three test fixtures, project/solution manifests, three workflows, release wrapper, and editor execution settings inspected.
+- Coverage: all tracked application sources, three test fixtures, project/solution manifests, two workflows, and editor execution settings inspected.
 - Validation: .NET SDK 10.0.112 build succeeded; 503 unit-test cases passed. No live DNS update, release publication, or discovery probe was executed for this investigation.
 - Evidence: implementation and tests take precedence over older prose. Version-pinned upstream source was inspected for package-owned behaviour; see [Dependencies](./dependencies.md).
