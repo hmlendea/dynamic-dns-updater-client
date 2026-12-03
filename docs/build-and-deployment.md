@@ -10,7 +10,9 @@ Run from [the application directory](../DynamicDnsUpdater.Client/) with double-h
 
 ## Continuous Integration
 
-[dotnet.yml](../.github/workflows/dotnet.yml) runs on push and pull requests targeting `master`, on Ubuntu latest. It uses checkout v2/setup-dotnet v1, installs .NET `10.0.x`, restores, builds without restore, then tests without build. No deployment, coverage upload, artifact publication, or separate security scan is defined there.
+[dotnet.yml](../.github/workflows/dotnet.yml) runs on push and pull requests targeting `master`, on Ubuntu latest. It uses checkout v2/setup-dotnet v1, installs .NET `10.0.x`, restores, builds without restore, then tests without build. No deployment, coverage upload, or artifact publication is defined there.
+
+[security.yml](../.github/workflows/security.yml) runs on push and pull requests targeting `master`, and weekly. It installs .NET `10.x`, checks vulnerable NuGet packages, builds, and runs CodeQL analysis for C#.
 
 ## Published-Release Workflows
 
