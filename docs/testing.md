@@ -2,9 +2,19 @@
 
 ## Organization And Execution
 
-[The test project](../DynamicDnsUpdater.Client.UnitTests/DynamicDnsUpdater.Client.UnitTests.csproj) uses NUnit, NUnit3TestAdapter, and Microsoft.NET.Test.Sdk, references production code, and targets .NET 10. It is nonpackable, enables nullable analysis, and includes coverlet.collector. No integration-test or end-to-end project exists.
+[The unit-test project](../DynamicDnsUpdater.Client.UnitTests/DynamicDnsUpdater.Client.UnitTests.csproj) and [integration-test project](../DynamicDnsUpdater.Client.IntegrationTests/DynamicDnsUpdater.Client.IntegrationTests.csproj) use NUnit, NUnit3TestAdapter, and Microsoft.NET.Test.Sdk, reference production code, and target .NET 10. Both are nonpackable, enable nullable analysis, and include coverlet.collector. Integration tests use a process-local loopback TCP server; they do not contact public DNS, public-IP services, or a developer-local service.
 
 From the root, build [the solution](../DynamicDnsUpdater.Client.slnx), then run `dotnet test DynamicDnsUpdater.Client.slnx --no-build`. To obtain an explicit test summary, use `dotnet test DynamicDnsUpdater.Client.UnitTests/DynamicDnsUpdater.Client.UnitTests.csproj --no-build --logger 'console;verbosity=normal'`. Test data is synthetic; these fixtures do not perform DNS updates.
+
+## Integration Coverage
+
+| Fixture | Demonstrated semantics |
+|---|---|
+| [NuciApiClientIntegrationTests](../DynamicDnsUpdater.Client.IntegrationTests/Requests/NuciApiClientIntegrationTests.cs) | Loopback PUT transport, URL joining, JSON body, bearer/client/request/timestamp headers, status dispatch, error envelopes, malformed responses, and query-string requests |
+| [DnsUpdateWireContractTests](../DynamicDnsUpdater.Client.IntegrationTests/Requests/DnsUpdateWireContractTests.cs) | Domain-path composition, provider/IP wire values, UTF-8 content, authorisation/HMAC headers, request IDs, and inherited HMAC exclusion |
+| [ResponseDispatchIntegrationTests](../DynamicDnsUpdater.Client.IntegrationTests/Responses/ResponseDispatchIntegrationTests.cs) | Success/error type selection, body/status disagreement, named errors, empty bodies, content payloads, and connection failures |
+
+These tests use only loopback sockets and synthetic documentation values. They intentionally do not invoke `DnsRecordService.Update`, because public-IP discovery is a static external dependency and would make the suite network-dependent.
 
 ## Verified Coverage
 
