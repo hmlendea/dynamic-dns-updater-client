@@ -10,7 +10,7 @@
 | Result/exit semantics | [Service](../DynamicDnsUpdater.Client/DnsRecordService.cs), [Main](../DynamicDnsUpdater.Client/Program.cs) | Catch placement, log failures, callers/automation; [Errors](./error-handling.md), [Flow](./flows/dns-update.md) |
 | Public-IP policy | Static discovery call and package version in [project](../DynamicDnsUpdater.Client/DynamicDnsUpdater.Client.csproj) | IPv4-only behavior, external egress, cache, failure timing, deterministic test seam |
 | Log schema/settings | [Keys](../DynamicDnsUpdater.Client/Logging/MyLogInfoKey.cs), [operation](../DynamicDnsUpdater.Client/Logging/MyOperation.cs), [settings](../DynamicDnsUpdater.Client/appsettings.json) | Redaction, fields, sinks, retention, privacy policy; [Logging](./logging.md) |
-| Runtime/dependencies/releases | [Projects](../DynamicDnsUpdater.Client.slnx), [workflows](../.github/workflows/), [wrapper](../release.sh) | Exact-tag upstream behavior, package contents, release permissions; [Build](./build-and-deployment.md), [Dependencies](./dependencies.md) |
+| Runtime/dependencies/releases | [Projects](../DynamicDnsUpdater.Client.slnx), [workflows](../.github/workflows/) | Exact-tag upstream behavior, package contents, release permissions; [Build](./build-and-deployment.md), [Dependencies](./dependencies.md) |
 | Long-running/batch mode | [Main](../DynamicDnsUpdater.Client/Program.cs), [service interface](../DynamicDnsUpdater.Client/IDnsRecordService.cs) | Static state, disposal, concurrent log writes, cache, cancellation, retries, exit aggregation |
 
 ## Safe Sequence

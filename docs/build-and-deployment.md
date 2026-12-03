@@ -14,20 +14,13 @@ Run from [the application directory](../DynamicDnsUpdater.Client/) with double-h
 
 ## Published-Release Workflows
 
-Both release workflows trigger independently on a published GitHub release. Neither waits for the other or explicitly runs tests.
+The release workflow triggers on a published GitHub release and does not explicitly run tests.
 
 | Workflow | Steps | Credentials/permissions |
 |---|---|---|
-| [GitHub Release](../.github/workflows/github-release.yml) | Checkout full history; .NET 10; strip leading `v` from tag; restore; `dotnet pack -c Release --output ./nupkg -p:Version=...`; SHA256 expected package; upload with clobber; append checksum to notes | `contents: write`, GitHub token |
-| [NuGet.org Release](../.github/workflows/nuget-release.yml) | Checkout full history; .NET 10; strip leading `v`; restore and pack; NuGet OIDC login; push expected package with skip-duplicate | `contents: read`, `id-token: write`, `NUGET_USER` secret; temporary NuGet API key |
+| [GitHub Release](../.github/workflows/github-release.yml) | Checkout full history; determine .NET 10 from the project; strip leading `v` from tag; build self-contained runtime artefacts through the shared release helper; upload runtime artefacts | `contents: write`, GitHub token |
 
-Both assume a package named `DynamicDnsUpdater.Client.{version}.nupkg`. Tests are nonpackable. The executable project has no explicit package version/ID metadata beyond SDK defaults and workflow overrides. These files express publication intent, not evidence that release authentication, packaging contents, or installation succeeded. No signed-binary, SBOM, provenance, runtime archive, or rollback workflow is configured here.
-
-The checksum is calculated for the GitHub-produced package; the independently packed NuGet artefact is not explicitly compared with it. Re-running the GitHub workflow can append another checksum paragraph because notes are appended, not replaced by a stable marker.
-
-## Remote Release Wrapper
-
-[release.sh](../release.sh) sets .NET version `10.0`, downloads `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/10.0.sh` through wget, and pipes it into bash with forwarded arguments. It does not pin a commit or verify a digest, and it does not enable pipefail. Inspect the exact upstream helper before execution; it was not executed or treated as a verified part of the local release algorithm. The historical README URL differs from the wrapper's actual URL.
+The workflow produces runtime artefacts for the supported runtime identifiers and attaches them to the published release. The shared helper is downloaded from the upstream branch at execution time; no signed-binary, SBOM, provenance, or rollback workflow is configured here.
 
 ## Deployment Responsibilities
 

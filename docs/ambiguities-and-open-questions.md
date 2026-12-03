@@ -9,7 +9,7 @@
 | Policy says integrations only receive data | [Privacy Policy](../PRIVACY.md) versus discovery and API response processing | Public-IP data and API response data are received; policy wording requires review |
 | Privacy prose omits machine identity | Client ID construction in [service](../DynamicDnsUpdater.Client/DnsRecordService.cs) | Machine name crosses the API boundary; include in a future policy review |
 | Automatic synchronization implied | [README](../README.md) versus one awaited update in [Main](../DynamicDnsUpdater.Client/Program.cs) | Requires external repeated invocation; no schedule exists here |
-| Release-helper URL drift | [README](../README.md), [wrapper](../release.sh), profile README template | Wrapper's actual URL is documented in [Build](./build-and-deployment.md); fixed template prose conflicts with implementation and should not be silently treated as evidence |
+| Release-helper mutability | [GitHub Release workflow](../.github/workflows/github-release.yml) and upstream helper | The workflow downloads a branch-based helper at execution time; pinning and digest verification remain open questions |
 
 ## Unverified External Contracts
 

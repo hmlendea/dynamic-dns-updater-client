@@ -11,8 +11,7 @@
 | [Logging](../DynamicDnsUpdater.Client/Logging/) | Operation and structured-field identifiers |
 | [Settings file](../DynamicDnsUpdater.Client/appsettings.json) | API placeholders and file-log settings |
 | [Unit tests](../DynamicDnsUpdater.Client.UnitTests/) | Argument and serialization fixtures |
-| [Workflows](../.github/workflows/) | CI, GitHub package attachment, NuGet publication |
-| [Release wrapper](../release.sh) | Downloads and executes a remote release helper |
+| [Workflows](../.github/workflows/) | CI and GitHub Release publication |
 | [Editor tasks](../.vscode/tasks.json) and [launch settings](../.vscode/launch.json) | Build/publish/watch commands and debugger working directory |
 | [Documentation](./INDEX.md) | Evidence-based implementation knowledge |
 | [Ignore rules](../.gitignore) | Exclude build output, logs, and other local artefacts |
